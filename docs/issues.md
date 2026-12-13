@@ -1,0 +1,33 @@
+in app.jsx   import React from react 
+
+another bug is when i loged in as an admin and when i refresh my page it automatically got logout and need to sign in again 
+
+one bug is when we check completed task and pending one it is only counting those task that i had created not the previous one is there 
+
+
+
+
+another bug is when i am login as a member still i am able to check all the task that is created by someone else    importing import Project from "../models/Project.js"; 
+First query (Project.find(...)):
+
+Finds all projects where the current user (req.user._id) is either the owner or listed in members ($or).
+.select("_id") tells MongoDB to return only the _id field of each matching project (not the full project document).
+
+Second query (Task.find(...)):
+
+projects.map((p) => p._id) extracts an array of those project IDs.
+Task.find({ project: { $in: ... } }) finds all tasks whose project field matches any ID in that array.
+
+
+
+
+
+as a member also i can delete the task created by other person 
+
+one more issue is there when i login as a member and added task the so the in progress is still showing 0 not getting updated same goes for admin too 
+
+
+
+
+
+
