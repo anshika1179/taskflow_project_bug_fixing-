@@ -32,6 +32,8 @@ as a member also i can delete the task created by other person
 
 one more issue is there when i login as a member and added task the so the in progress is still showing 0 not getting updated same goes for admin too 
 
+**Fix - issue 23 (2026-12-13):** `createTask` never accepted or passed `status` and the dashboard UI had no action to move a `todo` task to `in-progress`. Changed `createTask` to validate and pass optional `status` in `server/src/controllers/taskController.js:29-46` and added a `Start` button for `todo` tasks in `client/src/App.jsx:85-92` and `client/src/App.jsx:183-190`. Status: fixed on branch fix/issue-23-in-progress-status.
+
 
 
 
