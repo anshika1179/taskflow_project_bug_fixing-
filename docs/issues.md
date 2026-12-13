@@ -28,6 +28,8 @@ Task.find({ project: { $in: ... } }) finds all tasks whose project field matches
 
 as a member also i can delete the task created by other person 
 
+**Fix - issue 9 (2026-12-13):** `deleteTask` deleted tasks by ID without checking whether the requester was an admin, the task creator, or the project owner. Changed `deleteTask` to load the task and its project owner first and return `403` unless the user is an admin, `task.createdBy`, or `project.owner` in `server/src/controllers/taskController.js:42-57`. Status: fixed on branch fix/issue-9-task-delete-permissions.
+
 one more issue is there when i login as a member and added task the so the in progress is still showing 0 not getting updated same goes for admin too 
 
 
