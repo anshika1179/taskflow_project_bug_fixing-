@@ -52,9 +52,26 @@ export async function createTask(req, res) {
 }
 
 export async function updateTask(req, res) {
-  const task = await Task.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+  const task = await Task.findById(req.params.id);
   if (!task) return res.status(404).json({ message: "Task not found" });
-  res.json(task);
+
+  const project = await Project.findById(task.project).select("owner");
+  const isAdmin = req.user.role === "admin";
+  const isCreator = task.createdBy?.toString() === req.user._id.toString();
+  const isProjectOwner = project?.owner?.toString() === req.user._id.toString();
+
+  if (!isAdmin && !isCreator && !isProjectOwner) {
+    return res.status(403).json({ message: "You can only edit tasks you created" });
+  }
+
+  const allowedFields = ["title", "description", "status", "priority", "assignee", "dueDate"];
+  const updates = {};
+  for (const field of allowedFields) {
+    if (req.body[field] !== undefined) updates[field] = req.body[field];
+  }
+
+  const updatedTask = await Task.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true });
+  res.json(updatedTask);
 }
 
 export async function deleteTask(req, res) {
