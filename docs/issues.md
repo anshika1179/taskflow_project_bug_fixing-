@@ -48,6 +48,8 @@ when my token expires the app stays half logged in and every request returns 401
 
 when i send a bad task id the request just hangs instead of giving me a 400 or 404
 
+**Fix - issue 3 (2026-12-13):** Async controllers lacked `try/catch` or promise error forwarding, leaving rejected promises hanging without a response. Created `asyncHandler` in `server/src/utils/async-handler.js:1-3` and wrapped all exported functions in `taskController.js`, `projectController.js`, and `dashboardController.js`. Status: fixed on branch fix/issue-3-async-handler.
+
 
 
 
