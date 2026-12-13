@@ -29,6 +29,12 @@ export async function listTasks(req, res) {
 export async function createTask(req, res) {
   const { title, description, project, assignee, priority, dueDate, status } = req.body;
   if (!title || !project) return res.status(400).json({ message: "Title and project are required" });
+  const existingProject = await Project.findById(project).select("owner members");
+  const isOwner = existingProject?.owner?.toString() === req.user._id.toString();
+  const isMember = existingProject?.members?.some((m) => m.toString() === req.user._id.toString());
+  if (!existingProject || (!isOwner && !isMember)) {
+    return res.status(404).json({ message: "Project not found" });
+  }
   if (status !== undefined && !["todo", "in-progress", "done"].includes(status)) {
     return res.status(400).json({ message: "Invalid status" });
   }
