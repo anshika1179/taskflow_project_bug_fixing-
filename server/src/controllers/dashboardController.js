@@ -1,8 +1,9 @@
 import Task from "../models/Task.js";
 
 import Project from "../models/Project.js"; //fix made
+import { asyncHandler } from "../utils/async-handler.js";
 
-export async function getDashboard(req, res) {
+export const getDashboard = asyncHandler(async function getDashboard(req, res) {
   // const tasks = await Task.find({ createdBy: req.user._id });
   const projects = await Project.find({
     $or: [{ owner: req.user._id }, { members: req.user._id }],
@@ -28,4 +29,4 @@ export async function getDashboard(req, res) {
     pending: total - completed,
     completionRate: total ? Math.round((completed / total) * 100) : 0,
   });
-}
+});
