@@ -1,8 +1,9 @@
 import Task from "../models/Task.js";
 import Comment from "../models/Comment.js";
 import Project from "../models/Project.js";
+import { asyncHandler } from "../utils/async-handler.js";
 
-export async function listTasks(req, res) {
+export const listTasks = asyncHandler(async function listTasks(req, res) {
   const projects = await Project.find({
     $or: [{ owner: req.user._id }, { members: req.user._id }],
   }).select("_id");
@@ -24,9 +25,9 @@ export async function listTasks(req, res) {
     .populate("project", "name")
     .sort({ createdAt: -1 });
   res.json(tasks);
-}
+});
 
-export async function createTask(req, res) {
+export const createTask = asyncHandler(async function createTask(req, res) {
   const { title, description, project, assignee, priority, dueDate, status } = req.body;
   if (!title || !project) return res.status(400).json({ message: "Title and project are required" });
   const existingProject = await Project.findById(project).select("owner members");
@@ -49,9 +50,9 @@ export async function createTask(req, res) {
     createdBy: req.user._id,
   });
   res.status(201).json(task);
-}
+});
 
-export async function updateTask(req, res) {
+export const updateTask = asyncHandler(async function updateTask(req, res) {
   const task = await Task.findById(req.params.id);
   if (!task) return res.status(404).json({ message: "Task not found" });
 
@@ -72,9 +73,9 @@ export async function updateTask(req, res) {
 
   const updatedTask = await Task.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true });
   res.json(updatedTask);
-}
+});
 
-export async function deleteTask(req, res) {
+export const deleteTask = asyncHandler(async function deleteTask(req, res) {
   const task = await Task.findById(req.params.id);
   if (!task) return res.status(404).json({ message: "Task not found" });
 
@@ -90,18 +91,18 @@ export async function deleteTask(req, res) {
   await task.deleteOne();
   await Comment.deleteMany({ task: task._id });
   res.json({ message: "Task deleted" });
-}
+});
 
-export async function addComment(req, res) {
+export const addComment = asyncHandler(async function addComment(req, res) {
   const { body } = req.body;
   if (!body?.trim()) return res.status(400).json({ message: "Comment cannot be empty" });
   const comment = await Comment.create({ task: req.params.id, author: req.user._id, body });
   res.status(201).json(comment);
-}
+});
 
-export async function getComments(req, res) {
+export const getComments = asyncHandler(async function getComments(req, res) {
   const comments = await Comment.find({ task: req.params.id })
     .populate("author", "name")
     .sort({ createdAt: 1 });
   res.json(comments);
-}
+});
