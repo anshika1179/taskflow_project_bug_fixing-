@@ -2,7 +2,7 @@ import React from "react"; //fix made
 
 import { useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
-import api from "./api";
+import api, { setUnauthorizedHandler } from "./api";
 
 function Login({ onLogin }) {
   const [email, setEmail] = useState("admin@taskflow.local");
@@ -232,6 +232,14 @@ export default function App() {
     }
   });
   const navigate = useNavigate();
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      localStorage.removeItem("taskflow_token");
+      localStorage.removeItem("taskflow_user");
+      setUser(null);
+    });
+    return () => setUnauthorizedHandler(null);
+  }, []);
   function logout() {
     localStorage.removeItem("taskflow_token");
     localStorage.removeItem("taskflow_user");
