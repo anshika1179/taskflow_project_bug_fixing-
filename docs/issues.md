@@ -42,6 +42,8 @@ as a member i can edit any task and change any field, even move it to another pr
 
 **Fix - issue 25 (2026-12-13):** `updateTask` passed `req.body` directly to `findByIdAndUpdate` with no permission check or field whitelist. Changed `updateTask` to verify admin/creator/project-owner permissions (returning `403` otherwise) and whitelist only `title`, `description`, `status`, `priority`, `assignee`, and `dueDate` in `server/src/controllers/taskController.js:54-74`. Status: fixed on branch fix/issue-25-task-update-permissions.
 
+when my token expires the app stays half logged in and every request returns 401, it should send me back to the login page
+
 
 
 
