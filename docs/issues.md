@@ -52,6 +52,8 @@ when i send a bad task id the request just hangs instead of giving me a 400 or 4
 
 if i register with the same email in different case it gives a 500 duplicate key error
 
+**Fix - issue 4 (2026-12-13):** `register` and `login` queried and stored `email` without normalizing case or whitespace, causing case-variant duplicates to bypass the check and hit a 500 duplicate key error. Normalized `email` with `.trim().toLowerCase()` in `register` and `login` in `server/src/controllers/authController.js:18-23` and `server/src/controllers/authController.js:43-44`. Status: fixed on branch fix/issue-4-normalize-email.
+
 
 
 
