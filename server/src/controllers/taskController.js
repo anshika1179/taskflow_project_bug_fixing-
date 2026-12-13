@@ -40,8 +40,19 @@ export async function updateTask(req, res) {
 }
 
 export async function deleteTask(req, res) {
-  const task = await Task.findByIdAndDelete(req.params.id);
+  const task = await Task.findById(req.params.id);
   if (!task) return res.status(404).json({ message: "Task not found" });
+
+  const project = await Project.findById(task.project).select("owner");
+  const isAdmin = req.user.role === "admin";
+  const isCreator = task.createdBy?.toString() === req.user._id.toString();
+  const isProjectOwner = project?.owner?.toString() === req.user._id.toString();
+
+  if (!isAdmin && !isCreator && !isProjectOwner) {
+    return res.status(403).json({ message: "You can only delete tasks you created" });
+  }
+
+  await task.deleteOne();
   await Comment.deleteMany({ task: task._id });
   res.json({ message: "Task deleted" });
 }
