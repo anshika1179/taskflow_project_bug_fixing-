@@ -82,6 +82,14 @@ function Dashboard() {
       setError(err.response?.data?.message || "Could not create task");
     }
   }
+  async function startTask(task) {
+    try {
+      await api.put(`/tasks/${task._id}`, { status: "in-progress" });
+      load();
+    } catch (err) {
+      setError(err.response?.data?.message || "Could not update task");
+    }
+  }
   async function completeTask(task) {
     try {
       await api.put(`/tasks/${task._id}`, { status: "done" });
@@ -172,6 +180,14 @@ function Dashboard() {
               </div>
               <span className={`status ${task.status}`}>{task.status}</span>
               <div className="actions">
+                {task.status === "todo" && (
+                  <button
+                    className="secondary"
+                    onClick={() => startTask(task)}
+                  >
+                    Start
+                  </button>
+                )}
                 <button
                   className="secondary"
                   onClick={() => completeTask(task)}

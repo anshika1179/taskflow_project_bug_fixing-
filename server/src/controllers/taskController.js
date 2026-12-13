@@ -27,9 +27,21 @@ export async function listTasks(req, res) {
 }
 
 export async function createTask(req, res) {
-  const { title, description, project, assignee, priority, dueDate } = req.body;
+  const { title, description, project, assignee, priority, dueDate, status } = req.body;
   if (!title || !project) return res.status(400).json({ message: "Title and project are required" });
-  const task = await Task.create({ title, description, project, assignee, priority, dueDate, createdBy: req.user._id });
+  if (status !== undefined && !["todo", "in-progress", "done"].includes(status)) {
+    return res.status(400).json({ message: "Invalid status" });
+  }
+  const task = await Task.create({
+    title,
+    description,
+    project,
+    assignee,
+    priority,
+    dueDate,
+    ...(status !== undefined && { status }),
+    createdBy: req.user._id,
+  });
   res.status(201).json(task);
 }
 
