@@ -13,6 +13,7 @@ function Login({ onLogin }) {
     try {
       const { data } = await api.post("/auth/login", { email, password });
       localStorage.setItem("taskflow_token", data.token);
+      localStorage.setItem("taskflow_user", JSON.stringify(data.user));
       onLogin(data.user);
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
@@ -204,10 +205,20 @@ function Dashboard() {
 }
 
 export default function App() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const token = localStorage.getItem("taskflow_token");
+    const savedUser = localStorage.getItem("taskflow_user");
+    if (!token || !savedUser) return null;
+    try {
+      return JSON.parse(savedUser);
+    } catch {
+      return null;
+    }
+  });
   const navigate = useNavigate();
   function logout() {
     localStorage.removeItem("taskflow_token");
+    localStorage.removeItem("taskflow_user");
     setUser(null);
     navigate("/");
   }
