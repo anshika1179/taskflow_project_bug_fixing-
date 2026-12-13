@@ -40,6 +40,8 @@ as a member i can create a task in a project that i am not a member of
 
 as a member i can edit any task and change any field, even move it to another project
 
+**Fix - issue 25 (2026-12-13):** `updateTask` passed `req.body` directly to `findByIdAndUpdate` with no permission check or field whitelist. Changed `updateTask` to verify admin/creator/project-owner permissions (returning `403` otherwise) and whitelist only `title`, `description`, `status`, `priority`, `assignee`, and `dueDate` in `server/src/controllers/taskController.js:54-74`. Status: fixed on branch fix/issue-25-task-update-permissions.
+
 
 
 
