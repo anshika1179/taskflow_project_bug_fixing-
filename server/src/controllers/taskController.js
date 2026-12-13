@@ -3,8 +3,18 @@ import Comment from "../models/Comment.js";
 import Project from "../models/Project.js";
 
 export async function listTasks(req, res) {
-  const filter = {};
-  if (req.query.project) filter.project = req.query.project;
+  const projects = await Project.find({
+    $or: [{ owner: req.user._id }, { members: req.user._id }],
+  }).select("_id");
+  const projectIds = projects.map((p) => p._id);
+
+  const filter = { project: { $in: projectIds } };
+  if (req.query.project) {
+    if (!projectIds.some((id) => id.toString() === req.query.project)) {
+      return res.json([]);
+    }
+    filter.project = req.query.project;
+  }
   if (req.query.status) filter.status = req.query.status;
   if (req.query.search) filter.title = { $regex: req.query.search, $options: "i" };
 
