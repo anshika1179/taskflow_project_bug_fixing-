@@ -46,6 +46,8 @@ when my token expires the app stays half logged in and every request returns 401
 
 **Fix - issue 26 (2026-12-13):** `client/src/api.js` never handled `401` responses, leaving the app on the dashboard when the saved token was expired or invalid. Added `setUnauthorizedHandler` and a response interceptor in `client/src/api.js:6-27` (excluding `/auth/login`) and registered it in `App` to clear `taskflow_token`, `taskflow_user`, and `user` state in `client/src/App.jsx:235-242`. Status: fixed on branch fix/issue-26-handle-401-unauthorized.
 
+when i send a bad task id the request just hangs instead of giving me a 400 or 404
+
 
 
 
