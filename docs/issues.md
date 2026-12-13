@@ -11,7 +11,7 @@ one bug is when we check completed task and pending one it is only counting thos
 
 another bug is when i am login as a member still i am able to check all the task that is created by someone else    importing import Project from "../models/Project.js"; 
 
-*Fix - issue 8 (2026-12-13):* `listTasks` built its filter only from query parameters without scoping tasks to projects the logged-in user owns or belongs to. Changed `listTasks` to query `Project.find({ $or: [{ owner: req.user._id }, { members: req.user._id }] })` and restrict `filter.project` to those IDs (returning `[]` if an unauthorized `req.query.project` is requested) in `server/src/controllers/taskController.js:5-19`. Status: fixed on branch fix/issue-8-scope-tasks-to-user-projects.
+**Fix - issue 8 (2026-12-13):** `listTasks` built its filter only from query parameters without scoping tasks to projects the logged-in user owns or belongs to. Changed `listTasks` to query `Project.find({ $or: [{ owner: req.user._id }, { members: req.user._id }] })` and restrict `filter.project` to those IDs (returning `[]` if an unauthorized `req.query.project` is requested) in `server/src/controllers/taskController.js:5-19`. Status: fixed on branch fix/issue-8-scope-tasks-to-user-projects.
 First query (Project.find(...)):
 
 Finds all projects where the current user (req.user._id) is either the owner or listed in members ($or).
