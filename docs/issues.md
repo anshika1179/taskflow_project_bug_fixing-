@@ -42,6 +42,10 @@ as a member i can edit any task and change any field, even move it to another pr
 
 **Fix - issue 25 (2026-12-13):** `updateTask` passed `req.body` directly to `findByIdAndUpdate` with no permission check or field whitelist. Changed `updateTask` to verify admin/creator/project-owner permissions (returning `403` otherwise) and whitelist only `title`, `description`, `status`, `priority`, `assignee`, and `dueDate` in `server/src/controllers/taskController.js:54-74`. Status: fixed on branch fix/issue-25-task-update-permissions.
 
+when my token expires the app stays half logged in and every request returns 401, it should send me back to the login page
+
+**Fix - issue 26 (2026-12-13):** `client/src/api.js` never handled `401` responses, leaving the app on the dashboard when the saved token was expired or invalid. Added `setUnauthorizedHandler` and a response interceptor in `client/src/api.js:6-27` (excluding `/auth/login`) and registered it in `App` to clear `taskflow_token`, `taskflow_user`, and `user` state in `client/src/App.jsx:235-242`. Status: fixed on branch fix/issue-26-handle-401-unauthorized.
+
 
 
 
