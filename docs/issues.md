@@ -38,6 +38,8 @@ as a member i can create a task in a project that i am not a member of
 
 **Fix - issue 24 (2026-12-13):** `createTask` created tasks for any project ID without verifying that the user owns or belongs to the project. Changed `createTask` to look up the project's `owner` and `members` and return `404` if the project does not exist or the user is neither owner nor member in `server/src/controllers/taskController.js:32-37`. Status: fixed on branch fix/issue-24-create-task-project-membership.
 
+as a member i can edit any task and change any field, even move it to another project
+
 
 
 
