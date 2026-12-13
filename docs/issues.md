@@ -2,6 +2,8 @@ in app.jsx   import React from react
 
 another bug is when i loged in as an admin and when i refresh my page it automatically got logout and need to sign in again 
 
+*Fix - issue 2 (2026-12-13):* `App` initialized `user` state to `null` without restoring it from `localStorage` on mount. Changed `Login`, `App` state initializer, and `logout` to persist and restore `taskflow_user` in `client/src/App.jsx:16` and `client/src/App.jsx:208`. Status: fixed on branch fix/issue-2-persist-auth-on-refresh.
+
 one bug is when we check completed task and pending one it is only counting those task that i had created not the previous one is there 
 
 
